@@ -20,9 +20,9 @@ def formata_numero(valor, prefixo=""):
     return f"{prefixo} {valor:.2f} milhões"
 
 
-def carregar_dados():
+def carregar_dados(params=""):
     try:
-        response = requests.get(url, timeout=5)
+        response = requests.get(url, timeout=5, params=params)
         response.raise_for_status()
         st.success("Dados carregados da API 🌐")
         return pd.DataFrame.from_dict(response.json())
@@ -35,10 +35,29 @@ def carregar_dados():
 # Variáveis
 url = "https://labdados.com/produtos"
 regioes = ["Brasil", "Centro-oeste", "Nordeste", "Norte", "Sudeste", "Sul"]
+st.sidebar.title("Filtros")
+regiao = st.sidebar.selectbox("Região", regioes)
+
+if regiao == "Brasil":
+    regiao = ""
+
+todos_anos = st.sidebar.checkbox("Dados de todo o período", value=True)
+
+if todos_anos:
+    ano = ""
+else:
+    ano = st.sidebar.slider("Ano", 2020, 2025)
+
+query_string = {"regiao": regiao.lower(), "ano": ano}
 
 
-dados = carregar_dados()
+dados = carregar_dados(params=query_string)
 dados["Data da Compra"] = pd.to_datetime(dados["Data da Compra"], format="%d/%m/%Y")
+
+filtro_vendedores = st.sidebar.multiselect("Vendedor", dados["Vendedor"].unique())
+
+if filtro_vendedores:
+    dados = dados[dados["Vendedor"].isin(filtro_vendedores)]
 
 
 ## Tabelas
