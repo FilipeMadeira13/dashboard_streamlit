@@ -3,6 +3,8 @@
 ## Sobre o projeto
 Dashboard Streamlit é uma aplicação web interativa desenvolvida com Python e Streamlit para visualizar dados de vendas de forma rápida e intuitiva.
 
+[Link para o aplicativo](https://filipe-madeira-dashboard-vendas.streamlit.app/)
+
 ## Estrutura do projeto
 - `Dashboard.py` - arquivo principal que executa o dashboard.
 - `requirements.txt` - lista de dependências necessárias para rodar o projeto.
